@@ -64,9 +64,14 @@ contrib/decree-docs/v{X.Y.Z}
 > **all** tag push events when more than three tags are pushed at once
 > ([docs](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows)).
 > With 13+ tags per decree release, `git push origin --tags` results in zero
-> workflow triggers. Push the release `v{X.Y.Z}` tag **alone first** (so it
-> fires `release.yml`), then the module tags in batches of ≤3. Do not replace
-> that with `--tags` or a bulk push.
+> workflow triggers. Do not use `--tags` or a bulk push.
+>
+> **Push module tags first, dependencies before dependents, and the release
+> `v{X.Y.Z}` tag last.** Each module's `go.sum` needs the hashes of the modules it
+> depends on, so those must already be published. The release tag fires
+> `release.yml`. The exact order and the `strip-replaces.sh` steps are in the
+> checklist below and in
+> [ADR-007](https://github.com/opendecree/decree/blob/main/docs/adr/ADR-007-strip-replaces-at-release.md).
 
 **Trigger:** Push of `v*` tag triggers `release.yml`.
 
@@ -212,7 +217,7 @@ The Admin GUI uses an OpenAPI spec (`openapi.json`) generated from the decree se
 
 | Repo | Latest | Next |
 |------|--------|------|
-| decree | v0.12.0-alpha.4 (GitHub Release + Go proxy) | v0.12.0-alpha.5 |
+| decree | v0.12.0-alpha.6 (GitHub Release + Go proxy) | v0.12.0-alpha.7 |
 | decree-python | v0.4.0a1 (PyPI: opendecree) | v0.4.0a2 |
 | decree-typescript | v0.4.0-alpha.1 (npm: @opendecree/sdk) | v0.4.0-alpha.2 |
 | decree-ui | v0.2.0-alpha.2 (GHCR Docker image) | v0.2.0-alpha.3 |
