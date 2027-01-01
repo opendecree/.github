@@ -179,6 +179,8 @@ Proto stubs are the coupling point. Both SDKs generate stubs from decree's `prot
 | decree Go SDK v0.12.0-alpha.3 | same repo (api/ module) | decree ≥ v0.12.0-alpha.3 |
 | decree-python v0.4.0a1 | decree v0.12.0-alpha.3 proto | decree ≥ v0.12.0-alpha.3 |
 | decree-typescript v0.4.0-alpha.1 | decree v0.12.0-alpha.3 proto | decree ≥ v0.12.0-alpha.3 |
+| decree-python v0.4.0a2 | decree v0.12.0-alpha.6 proto | decree ≥ v0.12.0-alpha.3 |
+| decree-typescript v0.4.0-alpha.2 | decree v0.12.0-alpha.6 proto | decree ≥ v0.12.0-alpha.3 |
 
 **Rule:** When decree makes a proto change (new field, new RPC, breaking change), SDKs must regenerate stubs and release. Non-proto decree changes don't require SDK releases.
 
@@ -218,7 +220,7 @@ The Admin GUI uses an OpenAPI spec (`openapi.json`) generated from the decree se
 | Repo | Latest | Next |
 |------|--------|------|
 | decree | v0.12.0-alpha.6 (GitHub Release + Go proxy) | v0.12.0-alpha.7 |
-| decree-python | v0.4.0a1 (PyPI: opendecree) | v0.4.0a2 |
-| decree-typescript | v0.4.0-alpha.1 (npm: @opendecree/sdk) | v0.4.0-alpha.2 |
+| decree-python | v0.4.0a2 (PyPI: opendecree) | v0.4.0a3 |
+| decree-typescript | v0.4.0-alpha.2 (npm: @opendecree/sdk) | v0.4.0-alpha.3 |
 | decree-ui | v0.2.0-alpha.2 (GHCR Docker image) | v0.2.0-alpha.3 |
 | demos | (no releases) | — |
